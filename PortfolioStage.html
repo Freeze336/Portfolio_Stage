@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilson SAMA – Développeur web Laravel</title>
+<meta name="description" content="Portfolio de Wilson SAMA, développeur web Laravel au Bénin : application de gestion du courrier et boutiques en ligne évènementielles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F6F3;--surface:#fff;--ink:#14161C;--muted:#555B68;--line:#DEDBD3;--t:#0E7490;--tf:#fff;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--bg:#12141A;--surface:#1B1E27;--ink:#F3F2EE;--muted:#A8ADBA;--line:#2D313E}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "DM Sans",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;margin:0;line-height:1.05}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.8rem;padding-bottom:.8rem}
+.top b{font:800 1.2rem "Bricolage Grotesque",sans-serif}
+.top nav{display:flex;gap:1.4rem;align-items:center}
+.top a{text-decoration:none;font-weight:500;color:var(--muted)}
+.top a:hover{color:var(--ink)}
+.top a.pill{background:var(--t);color:var(--tf);padding:.45rem 1rem;border-radius:99px;font-weight:700;transition:background .5s var(--ease),color .5s var(--ease)}
+@media(max-width:620px){.top nav a:not(.pill){display:none}}
+.hero{background:var(--t);color:var(--tf);transition:background .6s var(--ease),color .6s var(--ease)}
+.hero .wrap{padding-top:4.5rem;padding-bottom:3.5rem}
+.avail{display:inline-flex;align-items:center;gap:.6rem;border:1.5px solid currentColor;border-radius:99px;padding:.3rem 1rem;font-weight:500;font-size:.95rem}
+.avail i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.hero h1{font-size:clamp(2.7rem,8.5vw,6rem);font-weight:800;letter-spacing:-.035em;max-width:15ch;margin:1.5rem 0 1.25rem}
+.hero p.sub{font-size:1.25rem;max-width:44ch;margin:0 0 2.2rem;opacity:.92}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid currentColor}
+.btn.fill{background:var(--tf);color:var(--t);border-color:var(--tf)}
+.pick{margin-top:3.5rem;border-top:1.5px solid color-mix(in srgb,currentColor 35%,transparent);padding-top:1.4rem}
+.pick p{margin:0 0 .9rem;font-weight:500}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap}
+.chips button{font:inherit;font-weight:500;cursor:pointer;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:99px;padding:.35rem 1rem}
+.chips button[aria-pressed=true]{background:var(--tf);color:var(--t);border-color:var(--tf);font-weight:700}
+.now{margin-top:1rem;min-height:1.6em}
+.now a{font-weight:700}
+section{padding:4.5rem 0}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.8rem}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 2.5rem}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem}
+.three h3{font-size:1.4rem;font-weight:600;margin-bottom:.6rem}
+.three p{margin:0;color:var(--muted)}
+.feat{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:2.5rem}
+@media(max-width:800px){.feat{grid-template-columns:1fr;padding:1.5rem}}
+.feat h3{font-size:clamp(1.7rem,3.5vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.8rem}
+.feat p{margin:0 0 1rem;color:var(--muted)}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:.1rem .85rem;font-size:.9rem;font-weight:500}
+.ui{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:1rem;display:grid;gap:.6rem}
+.ui .row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;background:var(--surface);border-radius:10px;padding:.7rem .9rem;font-size:.95rem;font-weight:500}
+.ui .row span{border-radius:99px;padding:.05rem .7rem;font-size:.82rem;font-weight:700}
+.ui small{color:var(--muted);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.5rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.shot{margin:.9rem .9rem 0;border-radius:12px;padding:.7rem .9rem 1.1rem;min-height:170px;display:flex;flex-direction:column}
+.dots{display:flex;gap:5px;margin-bottom:1rem}
+.dots i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5}
+.shot h3{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;margin-top:auto}
+.shot em{font-style:normal;font-size:.9rem;font-weight:500;opacity:.85}
+.shot .fake{display:flex;gap:.5rem;margin-top:.9rem}
+.shot .fake b{height:22px;border-radius:99px;background:currentColor;opacity:.9;width:84px}
+.shot .fake s{height:22px;border-radius:6px;border:1.5px solid currentColor;opacity:.5;flex:1}
+.card .body{padding:1.1rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.9rem;flex:1}
+.card p{margin:0;color:var(--muted)}
+.card a.go{margin-top:auto;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem}
+.skills h3{font-size:1.2rem;margin-bottom:.8rem}
+.edu{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line);max-width:60ch}
+.edu h3{font-size:1.2rem;margin-bottom:.4rem}
+.edu p{margin:0;color:var(--muted)}
+.contact{background:var(--t);color:var(--tf);transition:background .6s var(--ease),color .6s var(--ease)}
+.contact h2{font-size:clamp(2.4rem,7vw,4.8rem);max-width:14ch}
+.contact .lead{color:inherit;opacity:.92}
+.contact ul{list-style:none;padding:0;margin:2.5rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem 2rem}
+.contact li{border-top:1.5px solid color-mix(in srgb,currentColor 40%,transparent);padding-top:.6rem}
+.contact li span{display:block;font-size:.9rem;opacity:.8}
+.contact li a{font-weight:700;overflow-wrap:anywhere}
+footer{padding:1.5rem 0;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<!-- À MODIFIER avant la mise en ligne :
+     1) les "url" des 6 sites dans le tableau JS en bas de page
+     2) email, téléphone, GitHub, LinkedIn dans la section Contact
+     3) placer le CV en PDF dans le même dossier : CV_Wilson_SAMA.pdf -->
+<div class="top"><div class="wrap">
+  <b>Wilson SAMA</b>
+  <nav aria-label="Navigation principale">
+    <a href="#projets">Projets</a><a href="#competences">Compétences</a><a class="pill" href="#contact">Me contacter</a>
+  </nav>
+</div></div>
+
+<main>
+<div class="hero"><div class="wrap">
+  <span class="avail"><i></i>Disponible pour un stage rémunéré</span>
+  <h1>Je développe des applications web et des boutiques en ligne.</h1>
+  <p class="sub">Wilson SAMA, développeur Laravel diplômé en Systèmes d’Information et Logiciels, basé au Bénin.</p>
+  <div class="btns">
+    <a class="btn fill" href="#projets">Voir mes projets</a>
+    <a class="btn" href="CV_Wilson_SAMA.pdf" download>Télécharger le CV</a>
+  </div>
+  <div class="pick">
+    <p>Six sites, six ambiances. Choisissez un évènement et la page change de couleur.</p>
+    <div class="chips" id="chips" role="group" aria-label="Choisir un évènement"></div>
+    <p class="now" id="now" aria-live="polite"></p>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Ce que je peux faire pour vous</h2>
+  <p class="lead">Du outil interne à la boutique de fête, je transforme un besoin en un site qui fonctionne.</p>
+  <div class="three">
+    <div><h3>Applications web sur mesure</h3><p>Avec Laravel et MySQL, je construis des outils pour gérer des données, des utilisateurs et des documents, comme l’archivage du courrier de la DCUS.</p></div>
+    <div><h3>Boutiques évènementielles</h3><p>Des pages de vente responsives qui mettent les offres en avant et donnent envie d’acheter, pour chaque temps fort de l’année.</p></div>
+    <div><h3>Mise en ligne</h3><p>Je déploie sur Netlify pour que votre site soit accessible partout avec un simple lien.</p></div>
+  </div>
+</div></section>
+
+<section id="projets" style="padding-top:0"><div class="wrap">
+  <h2>Projets</h2>
+  <p class="lead">Une application métier pour mon projet de fin d’études, puis six sites e-commerce.</p>
+  <article class="feat">
+    <div>
+      <h3>Gestion et archivage du courrier administratif</h3>
+      <p>Pour la Direction de la Coopération Universitaire et Scientifique (DCUS), j’ai développé une application web qui permet de gérer et d’archiver le courrier de la direction. C’est mon projet de fin d’études.</p>
+      <ul class="tags"><li>Laravel</li><li>PHP</li><li>MySQL</li></ul>
+    </div>
+    <div class="ui" aria-hidden="true">
+      <div class="row">Courrier reçu <span style="background:#DBEAFE;color:#1E40AF">Reçu</span></div>
+      <div class="row">Demande de coopération <span style="background:#FEF3C7;color:#92400E">En traitement</span></div>
+      <div class="row">Rapport annuel <span style="background:#DCFCE7;color:#166534">Archivé</span></div>
+      <small>Aperçu illustratif</small>
+    </div>
+  </article>
+
+  <h2 style="margin-top:4.5rem;font-size:clamp(1.7rem,4vw,2.4rem)">Six boutiques évènementielles</h2>
+  <p class="lead">Chaque site a son univers visuel, sur ordinateur comme sur mobile. Ils suivent le calendrier de l’année.</p>
+  <div class="grid" id="sites"></div>
+</div></section>
+
+<section id="competences" style="padding-top:0"><div class="wrap">
+  <h2>Compétences</h2>
+  <div class="skills" style="margin-top:2rem">
+    <div><h3>Back-end</h3><ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li></ul></div>
+    <div><h3>Front-end</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+    <div><h3>Outils</h3><ul class="tags"><li>Git</li><li>Netlify</li></ul></div>
+  </div>
+  <div class="edu"><h3>Formation</h3><p>Licence Professionnelle en Génie Informatique, option Systèmes d’Information et Logiciels, ISGG, Bénin.</p></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Parlons de votre prochain projet.</h2>
+  <p class="lead">Je cherche un stage rémunéré où je peux construire de vrais produits. Écrivez-moi, je réponds vite.</p>
+  <div class="btns"><a class="btn fill" href="mailto:samawilson253@gmail.com">Envoyer un email</a><a class="btn" href="CV_Wilson_SAMA.pdf" download>Télécharger le CV</a></div>
+  <ul>
+    <li><span>Email</span><a href="mailto:samawilson253@gmail.com">samawilson253@gmail.com</a></li>
+    <li><span>Téléphone</span><a href="tel:+2290191791222">+229 01 91 79 12 22</a></li>
+    <li><span>GitHub</span><a href="https://github.com/Freeze336.github.io">github.com/Freeze336.github.io</a></li>
+    
+  </ul>
+</div></section>
+</main>
+<footer class="wrap">© 2026 Wilson SAMA · Bénin</footer>
+
+<script>
+// Un site par évènement, dans l’ordre du calendrier. Remplacez chaque "url" par le lien Netlify du site.
+const sites = [
+  { mois: "Octobre",  nom: "Halloween",    bg: "#C2410C", fg: "#fff",    url: "https://cool-torte-d9b316.netlify.app/", txt: "Univers rouge, noir et orange, avec des décors thématiques." },
+  { mois: "Novembre", nom: "Thanksgiving", bg: "#92400E", fg: "#fff",    url: "https://cerulean-twilight-f947b7.netlify.app/", txt: "Boutique aux tons chauds pour les offres de Thanksgiving." },
+  { mois: "Novembre", nom: "Black Friday", bg: "#111827", fg: "#FACC15", url: "https://admirable-biscotti-9696e2.netlify.app/", txt: "Site centré sur les promotions et les appels à l’achat." },
+  { mois: "Novembre", nom: "Cyber Monday", bg: "#0E7490", fg: "#fff",    url: "https://prismatic-churros-2e1572.netlify.app/", txt: "Boutique en ligne pour les offres du Cyber Monday." },
+  { mois: "Décembre", nom: "Noël",         bg: "#B91C1C", fg: "#fff",    url: "https://dancing-buttercream-3e1e46.netlify.app/", txt: "Boutique de fêtes aux couleurs de Noël." },
+  { mois: "Janvier",  nom: "Nouvel An",    bg: "#F5C542", fg: "#1F2937", url: "https://effulgent-travesseiro-3bdbf7.netlify.app/", txt: "Site de fête pour accueillir la nouvelle année." }
+];
+const root = document.documentElement, chips = document.getElementById("chips"), now = document.getElementById("now"), grid = document.getElementById("sites");
+let timer;
+function pick(i) {
+  const s = sites[i];
+  root.style.setProperty("--t", s.bg); root.style.setProperty("--tf", s.fg);
+  [...chips.children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+  now.innerHTML = `Boutique ${s.nom} · <a href="${s.url}" target="_blank" rel="noopener">voir le site</a>`;
+}
+sites.forEach((s, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = s.nom;
+  b.onclick = () => { clearInterval(timer); pick(i); }; chips.appendChild(b);
+  const el = document.createElement("article"); el.className = "card";
+  el.innerHTML = `<div class="shot" style="background:linear-gradient(135deg,${s.bg},color-mix(in srgb,${s.bg} 55%,#000));color:${s.fg}">
+    <div class="dots"><i></i><i></i><i></i></div><em>${s.mois}</em><h3>${s.nom}</h3>
+    <div class="fake"><b></b><s></s><s></s></div></div>
+    <div class="body"><p>${s.txt}</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+    <a class="go" href="${s.url}" target="_blank" rel="noopener">Voir le site ${s.nom}</a></div>`;
+  grid.appendChild(el);
+});
+pick(3);
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {   // un seul tour de l’année au chargement
+  let k = 0; timer = setInterval(() => { if (k < sites.length) pick(k++); else { clearInterval(timer); pick(3); } }, 750);
+}
+</script>
+</body>
+</html>
